@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom manager for the OCD Organization model.
 """
-from __future__ import unicode_literals
+
 from calaccess_raw.models import FilerToFilerTypeCd
 from calaccess_processed.managers import BulkLoadSQLManager
 
@@ -17,9 +16,7 @@ class OCDPartyManager(BulkLoadSQLManager):
         """
         Override the default manager to limit the results to political parties.
         """
-        return (
-            super(OCDPartyManager, self).get_queryset().filter(classification="party")
-        )
+        return super().get_queryset().filter(classification="party")
 
     def unknown(self):
         """
@@ -57,7 +54,8 @@ class OCDPartyManager(BulkLoadSQLManager):
         # Try to see if the record exists in the raw data with a party code
         try:
             party_code = (
-                FilerToFilerTypeCd.objects.filter(
+                FilerToFilerTypeCd.objects
+                .filter(
                     filer_id=filer_id,
                     effect_dt__lte=election_date,
                 )

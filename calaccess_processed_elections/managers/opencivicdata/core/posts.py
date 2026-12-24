@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom managers for the OCD Post model.
 """
-from __future__ import unicode_literals
+
 import re
 from django.db.models import Q
 from calaccess_processed.managers import BulkLoadSQLManager
@@ -132,7 +131,7 @@ class OCDAssemblyPostManager(BulkLoadSQLManager):
         Filters down to State Assembly posts.
         """
         return (
-            super(OCDAssemblyPostManager, self)
+            super()
             .get_queryset()
             .filter(
                 organization__name="California State Assembly",
@@ -150,7 +149,7 @@ class OCDExecutivePostManager(BulkLoadSQLManager):
         Filters down to State Executive Branch posts.
         """
         return (
-            super(OCDExecutivePostManager, self)
+            super()
             .get_queryset()
             .filter(
                 Q(organization__name="California State Executive Branch")
@@ -169,7 +168,7 @@ class OCDSenatePostManager(BulkLoadSQLManager):
         Filters down to State Senate posts.
         """
         return (
-            super(OCDSenatePostManager, self)
+            super()
             .get_queryset()
             .filter(
                 organization__name="California State Senate",

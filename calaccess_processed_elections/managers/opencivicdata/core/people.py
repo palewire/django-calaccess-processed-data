@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom manager for the OCD Person model.
 """
-from __future__ import unicode_literals
+
 from calaccess_processed.managers import BulkLoadSQLManager
 
 

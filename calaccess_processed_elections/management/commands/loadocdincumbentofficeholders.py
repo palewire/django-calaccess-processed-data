@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Load the OCD Membership model with data from the scraped Incumbent model.
 """
+
 from django.db.models import IntegerField
 from django.db.models.functions import Cast
 from opencivicdata.core.models import Membership
@@ -25,7 +25,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         self.header("Loading Incumbent Office Holders")
         self.load()
         self.set_end_dates()
@@ -69,7 +69,8 @@ class Command(CalAccessCommand):
                 start_year = int(member.start_date)
 
             successor_q = (
-                Membership.objects.exclude(
+                Membership.objects
+                .exclude(
                     start_date="",
                 )
                 .annotate(
@@ -111,10 +112,7 @@ class Command(CalAccessCommand):
                 rows = candidacies_q.update(is_incumbent=True)
                 if self.verbosity > 2:
                     self.log(
-                        " {0} identified as incumbent in {1} contests".format(
-                            member.person.name,
-                            rows,
-                        )
+                        f" {member.person.name} identified as incumbent in {rows} contests"
                     )
         # loop over all contest with an incumbent candidate
         contests_q = CandidateContest.objects.filter(candidacies__is_incumbent=True)

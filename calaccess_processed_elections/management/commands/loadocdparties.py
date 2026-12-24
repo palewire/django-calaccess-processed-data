@@ -1,4 +1,5 @@
 """Load OCD Organization model with parties extracted from raw CAL-ACCESS data."""
+
 import re
 
 from opencivicdata.core.models import Organization
@@ -15,7 +16,7 @@ class Command(CalAccessCommand):
 
     def handle(self, *args, **options):
         """Make it happen."""
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         self.header("Loading Parties")
         self.load()
         self.success("Done!")

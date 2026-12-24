@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for OCD's campaign finance models.
 """
+
 from .committees import (
     OCDCommitteeProxy,
     OCDCommitteeIdentifierProxy,

@@ -1,4 +1,5 @@
 """Export and archive a .csv file for a given model."""
+
 import os
 
 from django.apps import apps
@@ -18,7 +19,7 @@ class Command(CalAccessCommand):
         """
         Adds custom arguments specific to this command.
         """
-        super(Command, self).add_arguments(parser)
+        super().add_arguments(parser)
         parser.add_argument("model_name", help="Name of the model to archive")
 
     def get_model(self, processed_file):
@@ -31,7 +32,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # Parse model name
         self.model_name = options["model_name"]

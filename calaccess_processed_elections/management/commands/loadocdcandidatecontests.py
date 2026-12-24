@@ -1,4 +1,5 @@
 """Load the OCD CandidateContest and related models with scraped CAL-ACCESS data."""
+
 from calaccess_processed_elections.proxies import (
     OCDCandidateContestProxy,
     OCDCandidacyProxy,
@@ -16,7 +17,7 @@ class Command(CalAccessCommand):
 
     def handle(self, *args, **options):
         """Make it happen."""
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         self.header("Loading Candidate Contests")
         if self.verbosity > 2:
             self.log(" ...with CAL-ACCESS filer_ids")
@@ -126,11 +127,7 @@ class Command(CalAccessCommand):
             if contest != candidacy.contest:
                 old_contest = candidacy.contest
                 if self.verbosity > 2:
-                    msg = " Resetting {0} contest: {1} -> {2}".format(
-                        candidacy,
-                        old_contest,
-                        contest,
-                    )
+                    msg = f" Resetting {candidacy} contest: {old_contest} -> {contest}"
                     self.log(msg)
                 candidacy.contest = contest
                 candidacy.save()
@@ -144,9 +141,7 @@ class Command(CalAccessCommand):
         # always update the source for the candidacy
         candidacy.sources.update_or_create(
             url=scraped_candidate.url,
-            note="Last scraped on {dt:%Y-%m-%d}".format(
-                dt=scraped_candidate.last_modified,
-            ),
+            note=f"Last scraped on {scraped_candidate.last_modified:%Y-%m-%d}",
         )
         return candidacy
 
@@ -164,11 +159,7 @@ class Command(CalAccessCommand):
             # or if correction is different
             elif candidacy.party.id != corrected_party.id:
                 if self.verbosity > 2:
-                    msg = " Resetting {0} party: {1} -> {2}".format(
-                        candidacy,
-                        candidacy.party,
-                        corrected_party,
-                    )
+                    msg = f" Resetting {candidacy} party: {candidacy.party} -> {corrected_party}"
                     self.log(msg)
                 candidacy.party = corrected_party
                 candidacy.save()

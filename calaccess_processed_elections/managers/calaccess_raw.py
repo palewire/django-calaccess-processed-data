@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
-from __future__ import unicode_literals
+
 from django.apps import apps
 from calaccess_processed.managers import BulkLoadSQLManager
 
@@ -25,7 +24,8 @@ class RawFilerToFilerTypeCdManager(BulkLoadSQLManager):
         # Try a straight query for it
         try:
             ftft = (
-                self.get_queryset()
+                self
+                .get_queryset()
                 .filter(filer_id=filer_id, effect_dt__lte=election_date)
                 .latest("effect_dt")
             )
@@ -42,7 +42,7 @@ class RawFilerToFilerTypeCdManager(BulkLoadSQLManager):
 
         # If we don't have a valid district code, just return the name.
         if not ftft.district_cd or ftft.district_cd == 0:
-            return "{}".format(office).strip()
+            return f"{office}".strip()
 
         # Otherwise, get the district and tack that on
         try:
@@ -51,4 +51,4 @@ class RawFilerToFilerTypeCdManager(BulkLoadSQLManager):
             return None
 
         # If you found a district, return the string with office combined in there
-        return "{} {}".format(office, district).strip()
+        return f"{office} {district}".strip()

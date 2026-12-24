@@ -1,10 +1,10 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Unittests for management commands.
 """
+
 from datetime import date
 from unittest import TestCase
+
 from calaccess_processed_elections import get_expected_election_date
 
 

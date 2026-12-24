@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Basic configuration for the application.
 """
-from __future__ import unicode_literals
+
 import os
 import collections
 from django.apps import AppConfig
@@ -39,10 +38,8 @@ class CalAccessProcessedFlatfilesConfig(AppConfig):
         """
         from . import proxies
 
-        return collections.OrderedDict(
-            {
-                "Candidates": proxies.OCDFlatCandidacyProxy,
-                "BallotMeasures": proxies.OCDFlatBallotMeasureContestProxy,
-                "RecallMeasures": proxies.OCDFlatRetentionContestProxy,
-            }
-        )
+        return collections.OrderedDict({
+            "Candidates": proxies.OCDFlatCandidacyProxy,
+            "BallotMeasures": proxies.OCDFlatBallotMeasureContestProxy,
+            "RecallMeasures": proxies.OCDFlatRetentionContestProxy,
+        })

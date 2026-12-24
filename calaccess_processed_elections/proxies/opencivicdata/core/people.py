@@ -1,9 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
-from __future__ import unicode_literals
 
 # Models
 from calaccess_processed.proxies import OCDProxyModelMixin
@@ -82,7 +80,7 @@ class OCDPersonProxy(Person, OCDProxyModelMixin):
             # append the note, if not already there
             existing_name = self.other_names.get(name=name)
             if note not in existing_name.note:
-                existing_name.note = "{0}, {1}".format(existing_name.note, note)
+                existing_name.note = f"{existing_name.note}, {note}"
         else:
             created = True
             self.other_names.create(name=name, note=note)

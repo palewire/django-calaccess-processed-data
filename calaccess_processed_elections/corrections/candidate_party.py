@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Utilities for correcting connection between candidates and parties.
 """
+
 import os
 import csv
 from django.apps import apps
@@ -22,7 +22,7 @@ def candidate_party(candidate_name, year, election_type, office):
     corrections_path = os.path.join(module_dir, "corrections", "candidate_party.csv")
 
     # Open up the corrections
-    with open(corrections_path, "r") as f:
+    with open(corrections_path) as f:
         corrections = csv.DictReader(f)
         # Filter down to the ones we've corrected
         corrections = [d for d in corrections if d["party"]]

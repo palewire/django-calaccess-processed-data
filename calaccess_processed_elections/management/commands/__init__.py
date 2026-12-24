@@ -1,4 +1,5 @@
 """Base classes for custom management commands."""
+
 from django.core.management import call_command
 
 from calaccess_processed_elections.proxies import OCDDivisionProxy
@@ -14,7 +15,7 @@ class LoadOCDElectionsBase(CalAccessCommand):
         """
         Make it happen.
         """
-        super(LoadOCDElectionsBase, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # Verify that OCD divisions have been loaded
         try:
@@ -28,7 +29,6 @@ class LoadOCDElectionsBase(CalAccessCommand):
         """Load OCD Election from scraped proxy model."""
         # Loop through all elections in the proxy
         for scraped_election in proxy.objects.all():
-
             # Log each one as we go
             if self.verbosity > 1:
                 self.log(f"Loading from {scraped_election}")
@@ -43,7 +43,5 @@ class LoadOCDElectionsBase(CalAccessCommand):
             # Whether Election is new or not, update EventSource
             ocd_election.sources.update_or_create(
                 url=scraped_election.url,
-                note="Last scraped on {:%Y-%m-%d}".format(
-                    scraped_election.last_modified
-                ),
+                note=f"Last scraped on {scraped_election.last_modified:%Y-%m-%d}",
             )

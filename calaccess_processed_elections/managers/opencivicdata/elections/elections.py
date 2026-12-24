@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom managers for the OCD Election model.
 """
-from __future__ import unicode_literals
+
 from calaccess_processed.managers import BulkLoadSQLManager
 
 
@@ -17,7 +16,7 @@ class OCDPartisanPrimaryManager(BulkLoadSQLManager):
         Returns whether or not this was a primary election held in the partisan era prior to 2012.
         """
         return (
-            super(OCDPartisanPrimaryManager, self)
+            super()
             .get_queryset()
             .filter(date__year__lt=2012, name__icontains="PRIMARY")
         )

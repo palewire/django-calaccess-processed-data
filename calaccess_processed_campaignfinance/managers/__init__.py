@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Import all of the managers from submodules and thread them together.
 """
+
 from .base import CampaignFinanceManager
 from .committees import (
     OCDCommitteeManager,

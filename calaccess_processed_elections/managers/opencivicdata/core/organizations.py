@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom manager for OCD organization models.
 """
-from __future__ import unicode_literals
+
 from django.db.models import Count
 from calaccess_processed.managers import BulkLoadSQLManager
 
@@ -136,7 +135,8 @@ class OCDMembershipManager(BulkLoadSQLManager):
         # group memberships by post_id and person_id
         # check if any group has more than one row.
         return (
-            self.get_queryset()
+            self
+            .get_queryset()
             .values("post", "person")
             .annotate(row_count=Count("id"))
             .filter(row_count__gt=1)

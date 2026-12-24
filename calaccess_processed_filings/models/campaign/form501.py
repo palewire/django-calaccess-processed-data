@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing campaign-related entities derived from raw CAL-ACCESS data.
 """
+
 from datetime import date
 from calaccess_processed_elections import corrections, get_expected_election_date
 
@@ -78,8 +78,7 @@ class Form501FilingBase(FilingBaseModel):
         verbose_name="candidate name moniker",
         max_length=20,
         blank=True,
-        help_text="Moniker (aka, nickname) of the candidate (from F501_502_CD"
-        ".MONIKER)",
+        help_text="Moniker (aka, nickname) of the candidate (from F501_502_CD.MONIKER)",
     )
     phone = models.CharField(
         max_length=20,
@@ -262,7 +261,7 @@ class Form501Filing(Form501FilingBase):
 
         This is useful when trying to consolidate these forms with scraped data in our OCD models.
         """
-        return "{0.last_name}, {0.first_name} {0.middle_name}".format(self).strip()
+        return f"{self.last_name}, {self.first_name} {self.middle_name}".strip()
 
     @property
     def parsed_name(self):
@@ -279,7 +278,7 @@ class Form501Filing(Form501FilingBase):
         This is useful when trying to consolidate these forms with scraped data in our OCD models.
         """
         if self.district:
-            return "{0.office} {0.district}".format(self).strip()
+            return f"{self.office} {self.district}".strip()
         else:
             return self.office
 
@@ -315,7 +314,7 @@ class Form501Filing(Form501FilingBase):
                 except ValueError:
                     return None
                 return OCDElectionProxy.objects.create_from_calaccess(
-                    "{0} {1}".format(self.election_year, self.election_type),
+                    f"{self.election_year} {self.election_type}",
                     dt_obj,
                     election_type=self.election_type,
                 )
@@ -332,10 +331,10 @@ class Form501Filing(Form501FilingBase):
 
         # first try the corrections
         party = corrections.candidate_party(
-            "{0.last_name}, {0.first_name} {0.middle_name}".format(self).strip(),
+            f"{self.last_name}, {self.first_name} {self.middle_name}".strip(),
             self.election_year,
             self.election_type,
-            "{0.office} {0.district}".format(self).strip().upper(),
+            f"{self.office} {self.district}".strip().upper(),
         )
         if party:
             return party
@@ -457,4 +456,4 @@ class Form501FilingVersion(Form501FilingBase):
         verbose_name = "Form 501 (Candidate Intention) filing version"
 
     def __str__(self):
-        return "{}-{}".format(self.filing, self.amend_id)
+        return f"{self.filing}-{self.amend_id}"

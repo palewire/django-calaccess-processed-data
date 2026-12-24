@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Load OCD RetentionContest and related models with data scraped from CAL-ACCESS.
 """
+
 import re
 from opencivicdata.core.models import Membership
 from opencivicdata.elections.models import RetentionContest
@@ -29,7 +29,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         self.header("Loading Retention Contests")
         self.load()
         self.success("Done!")
@@ -123,10 +123,7 @@ class Command(CalAccessCommand):
                 )
                 if self.verbosity > 2:
                     self.log(
-                        "Created new {0}: {1}".format(
-                            ocd_contest._meta.object_name,
-                            ocd_contest,
-                        )
+                        f"Created new {ocd_contest._meta.object_name}: {ocd_contest}"
                     )
             else:
                 # If the contest already exists, make sure the name is up-to-date
@@ -138,7 +135,5 @@ class Command(CalAccessCommand):
             # Update or create the Contest source
             ocd_contest.sources.update_or_create(
                 url=scraped_prop.url,
-                note="Last scraped on {dt:%Y-%m-%d}".format(
-                    dt=scraped_prop.last_modified,
-                ),
+                note=f"Last scraped on {scraped_prop.last_modified:%Y-%m-%d}",
             )

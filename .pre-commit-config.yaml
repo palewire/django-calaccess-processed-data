@@ -3,9 +3,9 @@
 default_install_hook_types: [pre-commit, pre-push]
 default_stages: [pre-commit]
 
-# Fixtures, correction tables and the saved test download are data. Leave them
-# byte for byte as they are.
-exclude: ^(example/test-data/|calaccess_processed_elections/corrections/|calaccess_processed/fixtures/)
+# Fixtures, correction tables, SQL files and the saved test download are data.
+# Leave them byte for byte as they are.
+exclude: ^(example/test-data/|calaccess_processed_elections/corrections/|calaccess_processed/fixtures/|calaccess_processed[a-z_]*/sql/)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -30,6 +30,9 @@ repos:
       - id: check-ast
       - id: detect-private-key
       - id: check-shebang-scripts-are-executable
+        # Older modules in the app packages start with a shebang line but are
+        # not run as scripts. Changing file modes on them is not worth it.
+        exclude: ^(calaccess_processed[a-z_]*|example)/
         stages: [pre-commit]
       - id: check-executables-have-shebangs
         stages: [pre-commit]
@@ -78,6 +81,9 @@ repos:
         exclude: >
           (?x)^(
             tests/cassettes/.*|
+            # Typos in model help text and migrations. Fixing them would change
+            # the migration state, so the app packages are not spell-checked.
+            calaccess_processed[a-z_]*/.*|
             uv.lock|
             .*package-lock\.json
           )$

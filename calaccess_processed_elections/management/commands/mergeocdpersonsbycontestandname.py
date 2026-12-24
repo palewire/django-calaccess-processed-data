@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Find and merge OCD Person records that share a name and CandidateContest.
 """
+
 from django.db.models import Count
 from calaccess_processed_elections.merge import merge_persons
 from calaccess_processed.management.commands import CalAccessCommand
@@ -20,7 +20,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         self.header("Merging Persons in same Contest with shared name")
 
@@ -43,7 +43,8 @@ class Command(CalAccessCommand):
         Return a list of QuerySets for Candidacies with the same candidate_name.
         """
         q = (
-            candidacies_q.values("candidate_name")
+            candidacies_q
+            .values("candidate_name")
             .annotate(
                 row_count=Count("id"),
             )
@@ -65,7 +66,8 @@ class Command(CalAccessCommand):
         Return a list of QuerySets for Candidacies with the same Person name.
         """
         q = (
-            candidacies_q.values("person__name")
+            candidacies_q
+            .values("person__name")
             .annotate(
                 row_count=Count("id"),
             )
@@ -89,7 +91,8 @@ class Command(CalAccessCommand):
         # get the distinct count of person_ids for each other_name
         # linked to a person who's linked to one of the contest's candidacies
         q = (
-            candidacies_q.values("person__other_names__name")
+            candidacies_q
+            .values("person__other_names__name")
             .annotate(
                 row_count=Count("person_id", distinct=True),
             )
@@ -114,7 +117,8 @@ class Command(CalAccessCommand):
         Return a list of QuerySets for Candidacies with the same party.
         """
         q = (
-            candidacies_q.values("party")
+            candidacies_q
+            .values("party")
             .annotate(
                 row_count=Count("id"),
             )
@@ -134,7 +138,8 @@ class Command(CalAccessCommand):
         Return the count of distinct filer_ids in the Candidacy QuerySet.
         """
         return (
-            candidacies_q.filter(person__identifiers__scheme="calaccess_filer_id")
+            candidacies_q
+            .filter(person__identifiers__scheme="calaccess_filer_id")
             .distinct("person__identifiers__identifier")
             .count()
         )
@@ -144,14 +149,10 @@ class Command(CalAccessCommand):
         Log the persons in group_q who will be merged.
         """
         self.log(
-            "Merging {0} persons grouped by {1} in {2}".format(
-                group_q.count(),
-                field_name,
-                group_q.all()[0].contest,
-            )
+            f"Merging {group_q.count()} persons grouped by {field_name} in {group_q.all()[0].contest}"
         )
         for c in group_q.all():
-            self.log(" - {} ({})".format(c.person, c.person_id))
+            self.log(f" - {c.person} ({c.person_id})")
 
     def handle_group(self, group_q, field_name=None):
         """

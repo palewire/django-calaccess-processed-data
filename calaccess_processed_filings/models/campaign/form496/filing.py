@@ -2,6 +2,7 @@
 
 More about the filing: https://calaccess.californiacivicdata.org/documentation/calaccess-forms/f496/
 """
+
 from django.db import models
 
 from calaccess_processed_filings.models.campaign import CampaignFinanceFilingBase

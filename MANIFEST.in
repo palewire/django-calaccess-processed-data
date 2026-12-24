@@ -21,6 +21,6 @@ recursive-include calaccess_processed_campaignfinance/sql *.sql
 recursive-include calaccess_processed_filings/sql *.sql
 recursive-include docs *.py *.rst *.bat Makefile
 recursive-include docs/_static *
-recursive-include example *.py *.html *.template
+recursive-include example *.py *.html *.template *.zip
 recursive-include scripts *.py *.json
 recursive-include tests *.py

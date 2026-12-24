@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom managers for models from the calaccess_scraped app.
 """
-from __future__ import unicode_literals
+
 from calaccess_processed.managers import BulkLoadSQLManager
 
 
@@ -16,7 +15,7 @@ class ScrapedIncumbentElectionManager(BulkLoadSQLManager):
         """
         Override the default manager to exclude blacklisted elections.
         """
-        qs = super(ScrapedIncumbentElectionManager, self).get_queryset()
+        qs = super().get_queryset()
         # http://www.sos.ca.gov/elections/prior-elections/special-elections/
         blacklisted_elections = (
             "2017-10-2",
@@ -38,11 +37,7 @@ class ScrapedBallotMeasureManager(BulkLoadSQLManager):
         """
         Filter to ballot measures.
         """
-        return (
-            super(ScrapedBallotMeasureManager, self)
-            .get_queryset()
-            .exclude(name__icontains="RECALL")
-        )
+        return super().get_queryset().exclude(name__icontains="RECALL")
 
 
 class ScrapedRecallMeasureManager(BulkLoadSQLManager):
@@ -54,8 +49,4 @@ class ScrapedRecallMeasureManager(BulkLoadSQLManager):
         """
         Filter to recall measures.
         """
-        return (
-            super(ScrapedRecallMeasureManager, self)
-            .get_queryset()
-            .filter(name__icontains="RECALL")
-        )
+        return super().get_queryset().filter(name__icontains="RECALL")

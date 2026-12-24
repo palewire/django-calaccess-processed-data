@@ -1,4 +1,5 @@
 """Load and archive the CAL-ACCESS Filing and FilingVersion models."""
+
 import os
 
 from django.apps import apps
@@ -17,7 +18,7 @@ class Command(CalAccessCommand):
 
     def handle(self, *args, **options):
         """Make it happen."""
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # create subdirectory in processed_data_dir, if missing
         filings_data_path = os.path.join(self.processed_data_dir, "filings")
@@ -59,7 +60,6 @@ class Command(CalAccessCommand):
         """Iterate over the given list of models, loading each one."""
         # iterate over all of filing models
         for m in model_list:
-
             # flush the processed model
             if self.verbosity > 2:
                 self.log(f" Truncating {m._meta.db_table}")

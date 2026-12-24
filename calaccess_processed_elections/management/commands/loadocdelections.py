@@ -1,4 +1,5 @@
 """Load the OCD Election model with data from the scraped CandidateElection model."""
+
 from calaccess_processed_elections.proxies import (
     ScrapedPropositionElectionProxy,
     ScrapedIncumbentElectionProxy,
@@ -16,7 +17,7 @@ class Command(LoadOCDElectionsBase):
 
     def handle(self, *args, **options):
         """Make it happen."""
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         self.header("Loading Elections from scraped propositions")
         self.load_from_proxy(ScrapedPropositionElectionProxy)

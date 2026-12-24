@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Abstract base models for campaign finance-related filings and transactions.
 """
+
 from django.db import models
 from calaccess_processed_filings.models.base import FilingBaseModel
 
@@ -24,7 +24,7 @@ class CampaignContributionBase(FilingBaseModel):
     date_received = models.DateField(
         verbose_name="date received",
         null=True,
-        help_text="Date the contribution was received (from RCPT_CD." "RCPT_DATE)",
+        help_text="Date the contribution was received (from RCPT_CD.RCPT_DATE)",
     )
     date_received_thru = models.DateField(
         verbose_name="date received thru",

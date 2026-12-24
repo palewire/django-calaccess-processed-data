@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
-from __future__ import unicode_literals
+
 from django.db.models import Q
 from postgres_copy import CopyQuerySet
 from calaccess_processed.managers import BulkLoadSQLManager
@@ -71,7 +70,8 @@ class OCDCandidacyManager(BulkLoadSQLManager):
         """
         return [
             i["extras"]["form501_filing_ids"]
-            for i in self.get_queryset()
+            for i in self
+            .get_queryset()
             .filter(extras__has_key="form501_filing_ids")
             .values("extras")
         ]
@@ -160,7 +160,7 @@ class OCDCandidacyManager(BulkLoadSQLManager):
                 candidate_name_dict, candidate_filer_id=candidate_filer_id
             )
             person.add_other_name(
-                candidate_name_dict["name"], "From {} candidacy".format(contest)
+                candidate_name_dict["name"], f"From {contest} candidacy"
             )
 
             # Then make the Candidacy

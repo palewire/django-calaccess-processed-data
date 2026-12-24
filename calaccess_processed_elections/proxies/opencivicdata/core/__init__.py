@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 from .divisions import OCDDivisionProxy
 from .organizations import (
     OCDMembershipProxy,
@@ -25,7 +25,7 @@ __all__ = (
     "OCDOrganizationProxy",
     "OCDOrganizationIdentifierProxy",
     "OCDOrganizationNameProxy",
-    "OCDJurisdictionProxy" "OCDPersonProxy",
+    "OCDJurisdictionProxyOCDPersonProxy",
     "OCDPersonIdentifierProxy",
     "OCDPersonNameProxy",
     "OCDPostProxy",

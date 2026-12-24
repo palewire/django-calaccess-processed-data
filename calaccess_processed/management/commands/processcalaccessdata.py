@@ -1,4 +1,5 @@
 """Load data into processed CAL-ACCESS models, archive processed files and ZIP."""
+
 import os
 
 from django.core.management import call_command
@@ -24,7 +25,7 @@ class Command(CalAccessCommand):
             )
 
         # Set options
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # Clear it out
         if self.verbosity > 2:

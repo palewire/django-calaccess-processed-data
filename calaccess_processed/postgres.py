@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 PostgreSQL database customizations.
 """
-from __future__ import unicode_literals
+
 from django.db.models import Func, IntegerField
 from django.contrib.postgres.fields import JSONField
 from django.contrib.postgres.operations import CreateExtension
@@ -30,7 +29,7 @@ class JSONExtractPath(Func):
         """
         Create an instance.
         """
-        super(JSONExtractPath, self).__init__(expression, key=key)
+        super().__init__(expression, key=key)
 
 
 class MaxFromJSONIntegerArray(Func):
@@ -45,7 +44,7 @@ class MaxFromJSONIntegerArray(Func):
         """
         Create an instance.
         """
-        super(MaxFromJSONIntegerArray, self).__init__(expression, key=key)
+        super().__init__(expression, key=key)
 
 
 class CryptoExtension(CreateExtension):

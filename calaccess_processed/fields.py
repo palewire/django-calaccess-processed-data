@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Custom fields.
 """
+
 from django.core.exceptions import FieldDoesNotExist
 
 
-class CopyToField(object):
+class CopyToField:
     """
     Class to hold meta data about a field included in a CopyTo query.
     """

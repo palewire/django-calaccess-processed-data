@@ -1,14 +1,14 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Base class for proxies to OCD models.
 """
+
 import textwrap
 from .fields import CopyToField
 from django.template.defaultfilters import capfirst
 
 
-class OCDProxyModelMixin(object):
+class OCDProxyModelMixin:
     """
     Properties and methods shared by all OCD proxy models.
     """

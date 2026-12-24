@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
-from __future__ import unicode_literals
+
 from opencivicdata.elections.models import (
     RetentionContest,
     RetentionContestIdentifier,

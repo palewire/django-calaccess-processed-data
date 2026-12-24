@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for OCD Filing related models..
 """
-from __future__ import unicode_literals
+
 from opencivicdata.campaign_finance.models import (
     Committee,
     CommitteeType,

@@ -1,4 +1,5 @@
 """Base classes for custom management commands."""
+
 import os
 import re
 
@@ -83,7 +84,7 @@ class CalAccessCommand(BaseCommand):
         Calculates how long command has been running and writes it to stdout.
         """
         duration = timezone.now() - self.start_datetime
-        self.stdout.write("Duration: {}".format(str(duration)))
+        self.stdout.write(f"Duration: {duration!s}")
 
     def __str__(self):
         return re.sub(r"(.+\.)*", "", self.__class__.__module__)

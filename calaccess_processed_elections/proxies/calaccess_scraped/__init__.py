@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 from .base import ScrapedElectionProxyMixin, ScrapedNameMixin
 from .candidates import ScrapedCandidateProxy
 from .candidateelections import ScrapedCandidateElectionProxy

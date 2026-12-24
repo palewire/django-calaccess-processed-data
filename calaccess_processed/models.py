@@ -1,9 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Base models for tables from the CAL-ACCESS database.
 """
-from __future__ import unicode_literals
 
 # Models
 from django.db import models
@@ -28,13 +26,13 @@ class CalAccessMetaClass(ModelBase):
         """
         Override the default __new__ behavior.
         """
-        klass = super(CalAccessMetaClass, cls).__new__(cls, name, bases, attrs)
+        klass = super().__new__(cls, name, bases, attrs)
 
         # Cook up an automated verbose name for each model
         klass_str = str(klass).replace("<class 'calaccess_processed.models.", "")
         klass_group = klass_str.split(".")[0].upper()
         klass_table = capfirst(klass._meta.verbose_name_plural)
-        klass_name = "{0}: {1}".format(klass_group, klass_table)
+        klass_name = f"{klass_group}: {klass_table}"
 
         # Insert the verbose name into each model's configuration
         klass._meta.verbose_name = klass_name

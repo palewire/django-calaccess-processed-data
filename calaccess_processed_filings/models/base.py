@@ -1,4 +1,5 @@
 """Filing-related models, managers and mixins."""
+
 from time import sleep
 
 import requests
@@ -40,12 +41,10 @@ class FilingBaseModel(CalAccessBaseModel, OCDProxyModelMixin):
         """
         # If it's a Filing, it will have an amendment count. If it's a Version it will have an amend_id.
         try:
-            amendid = getattr(self, "amendment_count")
+            amendid = self.amendment_count
         except AttributeError:
-            amendid = getattr(self, "amend_id")
-        return "http://cal-access.sos.ca.gov/PDFGen/pdfgen.prg?filingid={}&amendid={}".format(
-            self.filing_id, amendid
-        )
+            amendid = self.amend_id
+        return f"http://cal-access.sos.ca.gov/PDFGen/pdfgen.prg?filingid={self.filing_id}&amendid={amendid}"
 
     @property
     def has_pdf(self):

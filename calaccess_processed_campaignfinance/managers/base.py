@@ -1,9 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Base proxy model for OCD campaign_finance related managers.
 """
-from __future__ import unicode_literals
 
 # Database
 from psycopg2 import sql
@@ -34,7 +32,7 @@ class CampaignFinanceManager(BulkLoadSQLManager):
         Return string of raw sql for loading the model.
         """
         sql_path = self.get_sql_path(file_name)
-        return open(sql_path, "r").read()
+        return open(sql_path).read()
 
     def _extract_operation_from_sql(self, sql_str):
         """

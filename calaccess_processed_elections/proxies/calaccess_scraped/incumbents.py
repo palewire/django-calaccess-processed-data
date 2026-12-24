@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy model for augmenting ScrapedIncumbent model with methods useful for processing.
 """
-from __future__ import unicode_literals
+
 from .base import ScrapedNameMixin
 from calaccess_scraped.models import Incumbent
 

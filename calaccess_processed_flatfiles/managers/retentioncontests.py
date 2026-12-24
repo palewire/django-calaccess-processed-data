@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Managers for generating flatfiles that combine multiple table into a simplified file.
 """
-from __future__ import unicode_literals
+
 from django.db.models import F, Q, Max
 from calaccess_processed.managers import BulkLoadSQLManager
 
@@ -18,7 +17,7 @@ class OCDFlatRetentionContestManager(BulkLoadSQLManager):
         Returns the custom QuerySet for this manager.
         """
         return (
-            super(OCDFlatRetentionContestManager, self)
+            super()
             .get_queryset()
             .filter(
                 Q(identifiers__scheme="calaccess_measure_id")

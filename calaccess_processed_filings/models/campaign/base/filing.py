@@ -1,4 +1,5 @@
 """Abstract base models for campaign finance-related filings and transactions."""
+
 from django.db import models
 
 from calaccess_processed_filings.models.base import FilingBaseModel
@@ -34,8 +35,7 @@ class CampaignFinanceFilingBase(FilingBaseModel):
         max_length=45,
         null=False,
         blank=True,
-        help_text="First name of the filer (from "
-        "CVR_CAMPAIGN_DISCLOSURE.FILER_NAMF)",
+        help_text="First name of the filer (from CVR_CAMPAIGN_DISCLOSURE.FILER_NAMF)",
     )
     election_date = models.DateField(
         verbose_name="election date",

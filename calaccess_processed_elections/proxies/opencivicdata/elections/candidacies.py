@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
-from __future__ import unicode_literals
+
 from django.db.models.functions import Cast
 
 # Models
@@ -188,7 +187,8 @@ class OCDCandidacyProxy(Candidacy, OCDProxyModelMixin):
         * Membership.end_date is NULL or has a year later than Election.date.year.
         """
         incumbent_q = (
-            Membership.objects.filter(
+            Membership.objects
+            .filter(
                 post=self.post,
                 person=self.person,
             )

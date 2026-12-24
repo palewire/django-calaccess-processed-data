@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Check for mistakes in processed data loaded from CAL-ACCESS.
 """
+
 from django.utils.timezone import now
 from calaccess_processed.management.commands import CalAccessCommand
 
@@ -29,7 +29,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         exec_ok, exec_msg = self.test_regular_executive_contest_counts()
         if exec_ok:
@@ -88,19 +88,13 @@ class Command(CalAccessCommand):
             != e.regular_assembly_contest_count_expected
         ]
         error_count = len(bad_elections)
-        error_list = "\n".join(
-            [
-                "- {0} should have {1}, but has {2}".format(
-                    e,
-                    e.regular_assembly_contest_count_expected,
-                    e.regular_assembly_contest_count_actual,
-                )
-                for e in bad_elections
-            ]
-        )
-        msg = "Actual and expected counts of assembly contests not equal in {0} \
-elections:\n{1}".format(
-            error_count, error_list
+        error_list = "\n".join([
+            f"- {e} should have {e.regular_assembly_contest_count_expected}, but has {e.regular_assembly_contest_count_actual}"
+            for e in bad_elections
+        ])
+        msg = (
+            f"Actual and expected counts of assembly contests not equal in {error_count} \
+elections:\n{error_list}"
         )
 
         return (error_count == 0, msg)
@@ -120,20 +114,12 @@ elections:\n{1}".format(
             != e.regular_executive_contest_count_expected
         ]
         error_count = len(bad_elections)
-        error_list = "\n".join(
-            [
-                "- {0} should have {1}, but has {2}".format(
-                    e,
-                    e.regular_executive_contest_count_expected,
-                    e.regular_executive_contest_count_actual,
-                )
-                for e in bad_elections
-            ]
-        )
-        msg = "Actual and expected counts of executive contests not equal in {0} \
-elections:\n{1}".format(
-            error_count, error_list
-        )
+        error_list = "\n".join([
+            f"- {e} should have {e.regular_executive_contest_count_expected}, but has {e.regular_executive_contest_count_actual}"
+            for e in bad_elections
+        ])
+        msg = f"Actual and expected counts of executive contests not equal in {error_count} \
+elections:\n{error_list}"
 
         return (error_count == 0, msg)
 
@@ -152,19 +138,13 @@ elections:\n{1}".format(
             != e.regular_senate_contest_count_expected
         ]
         error_count = len(bad_elections)
-        error_list = "\n".join(
-            [
-                "- {0} should have {1}, but has {2}".format(
-                    e,
-                    e.regular_senate_contest_count_expected,
-                    e.regular_senate_contest_count_actual,
-                )
-                for e in bad_elections
-            ]
-        )
-        msg = "Actual and expected counts of senate contests not equal in {0} \
-elections:\n{1}".format(
-            error_count, error_list
+        error_list = "\n".join([
+            f"- {e} should have {e.regular_senate_contest_count_expected}, but has {e.regular_senate_contest_count_actual}"
+            for e in bad_elections
+        ])
+        msg = (
+            f"Actual and expected counts of senate contests not equal in {error_count} \
+elections:\n{error_list}"
         )
 
         return (error_count == 0, msg)
@@ -180,17 +160,11 @@ elections:\n{1}".format(
             bad_senate_contests = e.get_regular_senate_contests_in_wrong_districts()
             if len(bad_senate_contests) > 0:
                 bad_elections[e] = bad_senate_contests
-        error_list = "\n".join(
-            [
-                "- {0} has {1}:\n{2}".format(
-                    k, len(v), "\n".join([" - %s" % c for c in v])
-                )
-                for k, v in bad_elections.items()
-            ]
-        )
-        msg = "{0} elections with State Senate contests in the wrong districts:\n{1}".format(
-            len(bad_elections), error_list
-        )
+        error_list = "\n".join([
+            "- {0} has {1}:\n{2}".format(k, len(v), "\n".join([" - %s" % c for c in v]))
+            for k, v in bad_elections.items()
+        ])
+        msg = f"{len(bad_elections)} elections with State Senate contests in the wrong districts:\n{error_list}"
 
         return (len(bad_elections) == 0, msg)
 
@@ -201,15 +175,13 @@ elections:\n{1}".format(
         Return a tuple with boolean value (True means passed) and error message.
         """
         dupes = OCDMembershipProxy.objects.get_duplicates()
-        error_list = "\n".join(
-            [
-                "- {0} in {1} repeated in {2} rows.".format(
-                    i["person"], i["post"], i["row_count"]
-                )
-                for i in dupes
-            ]
-        )
-        msg = "{0} duplicated Memberships:\n{1}".format(dupes.count(), error_list)
+        error_list = "\n".join([
+            "- {0} in {1} repeated in {2} rows.".format(
+                i["person"], i["post"], i["row_count"]
+            )
+            for i in dupes
+        ])
+        msg = f"{dupes.count()} duplicated Memberships:\n{error_list}"
 
         return (not dupes.exists(), msg)
 

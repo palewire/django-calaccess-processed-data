@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Flush data from OCD models.
 """
+
 from opencivicdata.core.models import (
     Jurisdiction,
     Membership,
@@ -31,7 +31,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # Flush models
         qs_list = [
@@ -48,5 +48,5 @@ class Command(CalAccessCommand):
         ]
         for qs in qs_list:
             if self.verbosity > 0:
-                self.log("Flushing {} {} objects".format(qs.count(), qs.model.__name__))
+                self.log(f"Flushing {qs.count()} {qs.model.__name__} objects")
             qs.delete()

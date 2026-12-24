@@ -1,14 +1,13 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Mixins for proxies of models from calaccess_scraped.
 """
-from __future__ import unicode_literals
+
 import re
 from datetime import date
 
 
-class ScrapedElectionProxyMixin(object):
+class ScrapedElectionProxyMixin:
     """
     Mixin with properties and methods shared by all scraped Election proxy models.
     """
@@ -104,11 +103,11 @@ class ScrapedElectionProxyMixin(object):
             ocd_name = "2008 PRIMARY"
         # Otherwise return the format: "{YEAR} {ELECTION_TYPE}"
         else:
-            ocd_name = "{0} {1}".format(self.date.year, self.election_type)
+            ocd_name = f"{self.date.year} {self.election_type}"
         return ocd_name
 
 
-class ScrapedNameMixin(object):
+class ScrapedNameMixin:
     """
     Tools for cleaning up scraped candidate names.
     """
@@ -119,7 +118,7 @@ class ScrapedNameMixin(object):
         Returns the scraped name with any corrections made.
         """
         fixes = {
-            # http://www.sos.ca.gov/elections/prior-elections/statewide-election-results/primary-election-march-7-2000/certified-list-candidates/ # noqa
+            # http://www.sos.ca.gov/elections/prior-elections/statewide-election-results/primary-election-march-7-2000/certified-list-candidates/
             "COURTRIGHT DONNA": "COURTRIGHT, DONNA"
         }
         return fixes.get(self.name, self.name)

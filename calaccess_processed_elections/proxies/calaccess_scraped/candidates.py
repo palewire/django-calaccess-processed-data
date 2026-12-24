@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy model for augmenting ScrapedCandidate model with methods useful for processing.
 """
-from __future__ import unicode_literals, absolute_import
+
 from django.db.models.functions import Concat
 from django.db.models import Value, CharField
 from calaccess_processed_elections import corrections
@@ -75,9 +74,7 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
 
         # First, if the candidate is running for this office, it is by definition non-partisan
         if self.office_name == "SUPERINTENDENT OF PUBLIC INSTRUCTION":
-            logger.debug(
-                "{} party set to NO PARTY PREFERENCE based on office".format(self)
-            )
+            logger.debug(f"{self} party set to NO PARTY PREFERENCE based on office")
             return OCDPartyProxy.objects.get(name="NO PARTY PREFERENCE")
 
         # Next pull the OCD election record so we have it to inspect
@@ -87,7 +84,7 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
         party = self.get_corrected_party()
         # If so, just pass that out right away
         if party:
-            logger.debug("{} party set to {} based on correction".format(self, party))
+            logger.debug(f"{self} party set to {party} based on correction")
             return party
 
         # Next, check if they have filed any Form 501s
@@ -100,9 +97,7 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
                 # Try getting party from form 501 party
                 party = OCDPartyProxy.objects.get_by_name(i.party)
                 if not party.is_unknown():
-                    logger.debug(
-                        "{} party set to {} based on Form 501 party".format(self, party)
-                    )
+                    logger.debug(f"{self} party set to {party} based on Form 501 party")
                     return party
                 # Try getting it from form 501 filer id
                 party = OCDPartyProxy.objects.get_by_filer_id(
@@ -110,9 +105,7 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
                 )
                 if not party.is_unknown():
                     logger.debug(
-                        "{} party set to {} based on Form 501 filer id".format(
-                            self, party
-                        )
+                        f"{self} party set to {party} based on Form 501 filer id"
                     )
                     return party
 
@@ -123,16 +116,12 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
                 int(self.scraped_id), scraped_election.date
             )
             logger.debug(
-                "{} party set to {} after checking its scraped filer id".format(
-                    self, party
-                )
+                f"{self} party set to {party} after checking its scraped filer id"
             )
             return party
         # Otherwise just give up and return the unknown party
         else:
-            logger.debug(
-                "{} party set to UNKNOWN after failing to find a match".format(self)
-            )
+            logger.debug(f"{self} party set to UNKNOWN after failing to find a match")
             return OCDPartyProxy.objects.get(name="UNKNOWN")
 
     def match_form501s_by_scraped_id(self):
@@ -258,11 +247,9 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
         if scraped_election.is_special or scraped_election.is_recall:
             previous_term_unexpired = True
             # We are not setting a contest party here for the reasons laid out in the following ticket:
-            # https://github.com/california-civic-data-coalition/django-calaccess-processed-data/issues/70#issuecomment-300836502  # NOQA
+            # https://github.com/california-civic-data-coalition/django-calaccess-processed-data/issues/70#issuecomment-300836502
             contest_party = None
-            contest_name = "{} ({})".format(
-                self.office_name, scraped_election.election_type
-            )
+            contest_name = f"{self.office_name} ({scraped_election.election_type})"
         # Otherwise, we assume this a typical election
         else:
             # At a minimum, that means that the previous term has expired for the office
@@ -281,14 +268,10 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
                 contest_party = candidate_party
                 # If the party is unknown, just tack party on the end of the contest name
                 if candidate_party.is_unknown():
-                    contest_name = "{} ({} PARTY)".format(
-                        self.office_name, candidate_party.name
-                    )
+                    contest_name = f"{self.office_name} ({candidate_party.name} PARTY)"
                 # For a regular party, we shouldn't have to do much here.
                 else:
-                    contest_name = "{} ({})".format(
-                        self.office_name, candidate_party.name
-                    )
+                    contest_name = f"{self.office_name} ({candidate_party.name})"
             # If this is a general election prior to 2012, or any non-special election since then ...
             else:
                 # ... there is no party for the contest ...
@@ -312,7 +295,7 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
         # Always update the source for the contest
         contest.sources.update_or_create(
             url=self.url,
-            note="Last scraped on {dt:%Y-%m-%d}".format(dt=self.last_modified),
+            note=f"Last scraped on {self.last_modified:%Y-%m-%d}",
         )
 
         # Return the contest and whether or not it was created

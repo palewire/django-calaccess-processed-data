@@ -1,9 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for OCD Filing related models..
 """
-from __future__ import unicode_literals
 
 # Models
 from calaccess_processed.proxies import OCDProxyModelMixin

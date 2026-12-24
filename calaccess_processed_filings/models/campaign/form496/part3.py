@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing Part 3 data from Schedule 496, the Late Independent Expenditure Reports.
 
 More about the filing: https://calaccess.californiacivicdata.org/documentation/calaccess-forms/f496/
 """
+
 from django.db import models
 from calaccess_processed_filings.models.campaign import CampaignContributionBase
 

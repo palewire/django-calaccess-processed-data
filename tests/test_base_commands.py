@@ -1,9 +1,9 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Unittests for management commands.
 """
+
 from django.test import TestCase
+
 from calaccess_processed.management.commands import CalAccessCommand
 
 

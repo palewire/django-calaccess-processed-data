@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Managers for generating flatfiles that combine multiple table into a simplified file.
 """
-from __future__ import unicode_literals
+
 from calaccess_processed.postgres import (
     JSONArrayLength,
     JSONExtractPath,
@@ -24,7 +23,7 @@ class OCDFlatCandidacyManager(BulkLoadSQLManager):
         Returns the custom QuerySet for this manager.
         """
         return (
-            super(OCDFlatCandidacyManager, self)
+            super()
             .get_queryset()
             .filter(
                 Q(person__identifiers__scheme="calaccess_filer_id")

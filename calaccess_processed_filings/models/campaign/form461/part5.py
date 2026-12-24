@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing data from Campaign Disclosure Statements (Form 461) Part 5 schedules.
 """
+
 from django.db import models
 from calaccess_processed_filings.models.campaign import CampaignExpenditureItemBase
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Load data from CAL-ACCESS' Form 460 into standardized OCD models.
 """
+
 from calaccess_processed import models
 from calaccess_processed.management.commands import CalAccessCommand
 
@@ -30,7 +30,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         if options["flush"]:
             self.flush()
         self.load()
@@ -52,7 +52,7 @@ class Command(CalAccessCommand):
             models.OCDCommitteeTypeProxy,
         ]
         for m in model_list:
-            self.log(" Flushing {}".format(m.__name__))
+            self.log(f" Flushing {m.__name__}")
             m.objects.all().delete()
 
     def load_model(self, model):
@@ -60,7 +60,7 @@ class Command(CalAccessCommand):
         Loads the provided model.
         """
         # Print out what we're doing
-        self.log("  Loading {}".format(model.__name__))
+        self.log(f"  Loading {model.__name__}")
 
         # Count how many records are in the table now
         before = model.objects.count()
@@ -72,7 +72,7 @@ class Command(CalAccessCommand):
         after = model.objects.count()
 
         # Report the change
-        self.log("   {:,} added".format(after - before))
+        self.log(f"   {after - before:,} added")
 
     def load(self, *args, **kwargs):
         """

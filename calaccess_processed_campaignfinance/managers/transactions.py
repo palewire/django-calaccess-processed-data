@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy models for OCD Transaction related managers.
 """
-from __future__ import unicode_literals
+
 import logging
 from psycopg2 import sql
 from .base import CampaignFinanceManager

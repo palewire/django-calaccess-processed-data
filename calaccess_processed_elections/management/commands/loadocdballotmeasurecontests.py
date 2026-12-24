@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Load OCD BallotMeasureContest and related models with scraped CAL-ACCESS data.
 """
+
 from opencivicdata.elections.models import BallotMeasureContest
 from calaccess_processed.management.commands import CalAccessCommand
 from calaccess_processed_elections.proxies import (
@@ -24,7 +24,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         self.header("Loading Ballot Measure Contests")
         self.load()
         self.success("Done!")
@@ -68,12 +68,7 @@ class Command(CalAccessCommand):
                     identifier=scraped_prop.scraped_id,
                 )
                 if self.verbosity > 2:
-                    self.log(
-                        "Created {0}: {1}".format(
-                            ocd_contest._meta.object_name,
-                            ocd_contest,
-                        )
-                    )
+                    self.log(f"Created {ocd_contest._meta.object_name}: {ocd_contest}")
             else:
                 # If the contest already exists, make sure the name is up-to-date
                 # because they could change on subsequent scrapes of the SoS website
@@ -84,7 +79,5 @@ class Command(CalAccessCommand):
             # Update or create the Contest source
             ocd_contest.sources.update_or_create(
                 url=scraped_prop.url,
-                note="Last scraped on {dt:%Y-%m-%d}".format(
-                    dt=scraped_prop.last_modified,
-                ),
+                note=f"Last scraped on {scraped_prop.last_modified:%Y-%m-%d}",
             )

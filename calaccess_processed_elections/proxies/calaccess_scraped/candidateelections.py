@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Proxy model for augmenting ScrapedCandidateElection model with methods useful for processing.
 """
-from __future__ import unicode_literals, absolute_import
+
 import re
 from datetime import date
 from django.utils import timezone
@@ -133,7 +132,7 @@ class ScrapedCandidateElectionProxy(ScrapedElectionProxyMixin, CandidateElection
         Returns a dict with year, type, office and district as keys.
         """
         # Parse out the data
-        pattern = r"^(?P<year>\d{4}) (?P<type>\b(?:[A-Z]| )+)(?: \((?P<office>(?:[A-Z]| )+)(?P<district>\d+)?\))?$"  # NOQA
+        pattern = r"^(?P<year>\d{4}) (?P<type>\b(?:[A-Z]| )+)(?: \((?P<office>(?:[A-Z]| )+)(?P<district>\d+)?\))?$"
         parsed_name = re.match(pattern, self.name).groupdict()
 
         # Clean up the contents

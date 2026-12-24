@@ -1,4 +1,5 @@
 """Load OCD elections models with data extracted and scraped from CAL-ACCESS."""
+
 import os
 
 from django.apps import apps
@@ -18,7 +19,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # then archive
         if self.verbosity > 2:

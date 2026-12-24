@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing data from Campaign Disclosure Statements (Form 460).
 """
+
 from django.db import models
 from calaccess_processed_filings.models.base import FilingBaseModel
 
@@ -54,8 +54,7 @@ class Form460ScheduleFItemBase(FilingBaseModel):
         verbose_name="payee lastname",
         max_length=200,
         blank=True,
-        help_text="Last name of the payee or business name (from "
-        "DEBT_CD.PAYEE_NAML)",
+        help_text="Last name of the payee or business name (from DEBT_CD.PAYEE_NAML)",
     )
     payee_firstname = models.CharField(
         verbose_name="payee firstname",
@@ -118,13 +117,13 @@ class Form460ScheduleFItemBase(FilingBaseModel):
         verbose_name="treasurer city",
         max_length=30,
         blank=True,
-        help_text="City of the payee committee's treasurer (from DEBT_CD." "TRES_CITY)",
+        help_text="City of the payee committee's treasurer (from DEBT_CD.TRES_CITY)",
     )
     treasurer_state = models.CharField(
         verbose_name="treasurer state",
         max_length=2,
         blank=True,
-        help_text="State of the payee committee's treasurer (from DEBT_CD." "TRES_ST)",
+        help_text="State of the payee committee's treasurer (from DEBT_CD.TRES_ST)",
     )
     PAYMENT_CODE_CHOICES = (
         ("CMP", "Campaign paraphernalia/miscellaneous"),

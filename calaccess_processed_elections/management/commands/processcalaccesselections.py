@@ -1,4 +1,5 @@
 """Load OCD elections models with data extracted and scraped from CAL-ACCESS."""
+
 import os
 
 from django.apps import apps
@@ -18,7 +19,7 @@ class Command(LoadOCDElectionsBase):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # create subdirectory in processed_data_dir, if missing
         filings_data_path = os.path.join(self.processed_data_dir, "relational")

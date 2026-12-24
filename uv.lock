@@ -482,7 +482,9 @@ dependencies = [
     { name = "django-calaccess-raw-data" },
     { name = "django-calaccess-scraped-data" },
     { name = "django-internetarchive-storage" },
+    { name = "django-postgres-copy" },
     { name = "pytz" },
+    { name = "requests" },
 ]
 
 [package.dev-dependencies]
@@ -519,7 +521,9 @@ requires-dist = [
     { name = "django-calaccess-raw-data", specifier = "==5.0.7" },
     { name = "django-calaccess-scraped-data", specifier = "==3.4.0" },
     { name = "django-internetarchive-storage" },
+    { name = "django-postgres-copy" },
     { name = "pytz" },
+    { name = "requests" },
 ]
 
 [package.metadata.requires-dev]

@@ -1,4 +1,5 @@
 """Custom manager for loading raw data in to "filings" models."""
+
 import itertools
 
 from django.db.models import Q
@@ -18,7 +19,7 @@ class FilingsManager(BulkLoadSQLManager):
         """
         Return string of raw sql for loading the model.
         """
-        with open(self.sql_path, "r") as fp:
+        with open(self.sql_path) as fp:
             sql = fp.read()
         return sql
 

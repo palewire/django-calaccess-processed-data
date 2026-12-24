@@ -1,10 +1,10 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Unittests Filing and FilingVersion models.
 """
-from django.test import TestCase
+
 import requests_mock
+from django.test import TestCase
+
 from calaccess_processed_filings.models import Form460Filing
 
 
