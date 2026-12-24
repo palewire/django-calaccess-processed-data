@@ -1,6 +1,26 @@
+include .codespell-ignore-words.txt
+include .editorconfig
+include .gitattributes
+include .gitignore
+include .pre-commit-config.yaml
+include .python-version
+include AGENTS.md
+include CONTRIBUTING.md
 include LICENSE
+include Makefile
 include README.rst
+include SECURITY.md
+include uv.lock
+include zizmor.yml
+include manage.py
+recursive-include .devcontainer *
+recursive-include .github *
 recursive-include calaccess_processed/fixtures *
 recursive-include calaccess_processed_elections/corrections *.csv
 recursive-include calaccess_processed_campaignfinance/sql *.sql
 recursive-include calaccess_processed_filings/sql *.sql
+recursive-include docs *.py *.rst *.bat Makefile
+recursive-include docs/_static *
+recursive-include example *.py *.html *.template
+recursive-include scripts *.py *.json
+recursive-include tests *.py
