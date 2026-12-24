@@ -301,7 +301,10 @@ extend_exclude = ["example"]
 [tool.deptry.per_rule_ignores]
 # Kept so installs stay the same as before the move. The code does not import it.
 DEP002 = ["pytz"]
-# The scripts/ helpers run only in development. The PostgreSQL driver is chosen
-# by whoever installs the package (psycopg2 or psycopg2-binary), as before, so
-# it is not a runtime dependency here.
+# The PostgreSQL driver is chosen by whoever installs the package (psycopg2 or
+# psycopg2-binary), as before, so it is not a runtime dependency here. DEP001
+# is what deptry reports when only the dev group is installed (as in the CI
+# check job), DEP004 when the test group is installed too.
+DEP001 = ["psycopg2"]
+# The scripts/ helpers run only in development.
 DEP004 = ["click", "psycopg2"]
