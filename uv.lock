@@ -1155,21 +1155,14 @@ dev = [
     { name = "vulture", marker = "python_full_version >= '3.12'" },
     { name = "zizmor", marker = "python_full_version >= '3.12'" },
 ]
-example = [
-    { name = "psycopg2-binary", marker = "python_full_version < '3.10'", specifier = "<2.9.13" },
-    { name = "psycopg2-binary", marker = "python_full_version >= '3.10'" },
-]
+example = [{ name = "psycopg2-binary" }]
 test = [
-    { name = "psycopg2-binary", marker = "python_full_version < '3.10'", specifier = "<2.9.13" },
-    { name = "psycopg2-binary", marker = "python_full_version >= '3.10'" },
-    { name = "pytest", marker = "python_full_version < '3.10'", specifier = "<9" },
-    { name = "pytest", marker = "python_full_version >= '3.10'" },
+    { name = "psycopg2-binary" },
+    { name = "pytest" },
     { name = "pytest-cov" },
-    { name = "pytest-django", marker = "python_full_version < '3.10'", specifier = "<4.12" },
-    { name = "pytest-django", marker = "python_full_version >= '3.10'" },
+    { name = "pytest-django" },
     { name = "pytest-timeout" },
-    { name = "pytest-xdist", marker = "python_full_version < '3.10'", specifier = "<3.9" },
-    { name = "pytest-xdist", marker = "python_full_version >= '3.10'" },
+    { name = "pytest-xdist" },
     { name = "requests-mock" },
 ]
 

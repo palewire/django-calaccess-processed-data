@@ -58,26 +58,18 @@ dev = [
     "zizmor; python_version >= '3.12'",
 ]
 # The tests need a PostgreSQL server (see tests/settings.py).
-# The newest psycopg2-binary, pytest, pytest-django and pytest-xdist need Python 3.10,
-# so Python 3.9 gets older releases through the markers (this also lets Dependabot
-# resolve its updates).
 test = [
-    "psycopg2-binary; python_version >= '3.10'",
-    "psycopg2-binary<2.9.13; python_version < '3.10'",
-    "pytest; python_version >= '3.10'",
-    "pytest<9; python_version < '3.10'",
+    "psycopg2-binary",
+    "pytest",
     "pytest-cov",
-    "pytest-django; python_version >= '3.10'",
-    "pytest-django<4.12; python_version < '3.10'",
+    "pytest-django",
     "pytest-timeout",
-    "pytest-xdist; python_version >= '3.10'",
-    "pytest-xdist<3.9; python_version < '3.10'",
+    "pytest-xdist",
     "requests-mock",
 ]
 # Only for running the example project in example/ against PostgreSQL.
 example = [
-    "psycopg2-binary; python_version >= '3.10'",
-    "psycopg2-binary<2.9.13; python_version < '3.10'",
+    "psycopg2-binary",
 ]
 
 [tool.setuptools]
