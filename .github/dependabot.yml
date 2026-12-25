@@ -17,10 +17,6 @@ updates:
       # require django==4.0.*, and this package is kept at Django 4.0 on purpose.
       - dependency-name: "django"
         versions: [">=4.1"]
-      # The build requirement is pinned below 77 on purpose: setuptools 77 and newer need
-      # Python 3.9, and this package still supports Python 3.8.
-      - dependency-name: "setuptools"
-        versions: [">=77"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
