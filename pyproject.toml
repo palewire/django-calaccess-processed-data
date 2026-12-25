@@ -195,7 +195,6 @@ convention = "google"
     "B015",    # Comparison statements with no effect
     "B018",    # Expression statements with no effect
     "DTZ",     # Naive datetimes; switching changes stored values
-    "S113",    # requests calls without a timeout; adding one changes behavior
     "UP008",   # super() without arguments
     "UP009",   # utf-8 coding comment
     "UP010",   # __future__ imports
