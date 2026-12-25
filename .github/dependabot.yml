@@ -17,6 +17,20 @@ updates:
       # require django==4.0.*, and this package is kept at Django 4.0 on purpose.
       - dependency-name: "django"
         versions: [">=4.1"]
+      # This package supports Python 3.9, where these packages have no newer release.
+      # A single-version bump forces the lock file to downgrade other packages to
+      # fit. `uv lock --upgrade` still moves them as far as each Python allows.
+      # Using update-types leaves Dependabot security updates switched on.
+      - dependency-name: "soupsieve"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+      - dependency-name: "urllib3"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
