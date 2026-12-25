@@ -37,7 +37,6 @@ from .elections import (
 )
 
 __all__ = (
-    "RawFilerToFilerTypeCdManager",
     "OCDDivisionProxy",
     "OCDJurisdictionProxy",
     "OCDMembershipProxy",

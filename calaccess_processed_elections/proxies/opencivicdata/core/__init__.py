@@ -26,7 +26,6 @@ __all__ = (
     "OCDOrganizationProxy",
     "OCDOrganizationIdentifierProxy",
     "OCDOrganizationNameProxy",
-    "OCDJurisdictionProxyOCDPersonProxy",
     "OCDPersonIdentifierProxy",
     "OCDPersonNameProxy",
     "OCDPostProxy",
