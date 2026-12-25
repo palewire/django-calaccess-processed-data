@@ -12,6 +12,11 @@ updates:
     groups:
       python-dependencies:
         patterns: ["*"]
+    ignore:
+      # The released django-calaccess-raw-data and django-calaccess-scraped-data
+      # require django==4.0.*, and this package is kept at Django 4.0 on purpose.
+      - dependency-name: "django"
+        versions: [">=4.1"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

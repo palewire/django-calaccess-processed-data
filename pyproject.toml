@@ -17,9 +17,7 @@ dependencies = [
     "django==4.0.*",
     "ccdc-opencivicdata==0.0.6",
     "django-internetarchive-storage",
-    "django-postgres-copy",
     "pytz",
-    "requests",
 ]
 authors = [{ name = "Ben Welsh", email = "b@palewi.re" }]
 description = "A Django app to transform and refine campaign finance data from the California Secretary of State’s CAL-ACCESS database"
@@ -27,8 +25,6 @@ license = { text = "MIT" }
 readme = { file = "README.rst", content-type = "text/x-rst" }
 classifiers = [
     "Development Status :: 5 - Production/Stable",
-    "Operating System :: OS Independent",
-    "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Framework :: Django",
     "Framework :: Django :: 4",
@@ -308,6 +304,10 @@ extend_exclude = ["example"]
 [tool.deptry.per_rule_ignores]
 # Kept so installs stay the same as before the move. The code does not import it.
 DEP002 = ["pytz"]
+# The code imports requests and django-postgres-copy (postgres_copy) directly. They are
+# installed through django-calaccess-raw-data and were never listed here, and the
+# install requirements are kept exactly as before.
+DEP003 = ["requests", "postgres_copy"]
 # The PostgreSQL driver is chosen by whoever installs the package (psycopg2 or
 # psycopg2-binary), as before, so it is not a runtime dependency here. DEP001
 # is what deptry reports when only the dev group is installed (as in the CI
