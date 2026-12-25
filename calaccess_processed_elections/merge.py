@@ -258,7 +258,7 @@ def compute_diff(obj1, obj2):
         "field": "locked_fields",
         "new": list(new_locked_fields),
         "one": obj1.locked_fields,
-        "two": obj2.updated_at,
+        "two": obj2.locked_fields,
         "diff": "new",
         "list": False,
     })
