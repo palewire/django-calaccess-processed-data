@@ -1,10 +1,11 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Unittests for CalAccess base model methods.
 """
+
 from unittest import TestCase
+
 from django.db.models.base import ModelBase
+
 from calaccess_processed_filings.models import Form460Filing
 
 
