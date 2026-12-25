@@ -1,4 +1,5 @@
 """Abstract base models for campaign finance-related filings and transactions."""
+
 from django.db import models
 
 from calaccess_processed_filings.models.base import FilingBaseModel
@@ -53,8 +54,7 @@ class CampaignExpenditureItemBase(FilingBaseModel):
         verbose_name="payee lastname",
         max_length=200,
         blank=True,
-        help_text="Last name of the payee or business name (from "
-        "EXPN_CD.PAYEE_NAML)",
+        help_text="Last name of the payee or business name (from EXPN_CD.PAYEE_NAML)",
     )
     payee_firstname = models.CharField(
         verbose_name="payee firstname",
@@ -117,13 +117,13 @@ class CampaignExpenditureItemBase(FilingBaseModel):
         verbose_name="treasurer city",
         max_length=30,
         blank=True,
-        help_text="City of the payee committee's treasurer (from EXPN_CD." "TRES_CITY)",
+        help_text="City of the payee committee's treasurer (from EXPN_CD.TRES_CITY)",
     )
     treasurer_state = models.CharField(
         verbose_name="treasurer state",
         max_length=2,
         blank=True,
-        help_text="State of the payee committee's treasurer (from EXPN_CD." "TRES_ST)",
+        help_text="State of the payee committee's treasurer (from EXPN_CD.TRES_ST)",
     )
     treasurer_zip = models.CharField(
         verbose_name="treasurer zip",

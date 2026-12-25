@@ -3,6 +3,7 @@
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 from __future__ import unicode_literals
 from django.utils.text import get_text_list
 
@@ -201,7 +202,8 @@ class OCDElectionProxy(Election, OCDProxyModelMixin):
                 expected_contest_count = 0
                 contests_q = self.assembly_contests.regular()
                 contest_counts_by_party = (
-                    contests_q.order_by()
+                    contests_q
+                    .order_by()
                     .values("candidacies__party__name")
                     .annotate(
                         contest_count=Count("candidacies__contest", distinct=True)
@@ -240,7 +242,8 @@ class OCDElectionProxy(Election, OCDProxyModelMixin):
                     expected_contest_count = 0
                     contests_q = self.executive_contests.regular()
                     contest_counts_by_party = (
-                        contests_q.order_by()
+                        contests_q
+                        .order_by()
                         .values("candidacies__party__name")
                         .annotate(
                             contest_count=Count("candidacies__contest", distinct=True)
@@ -281,7 +284,8 @@ class OCDElectionProxy(Election, OCDProxyModelMixin):
                 expected_contest_count = 0
                 contests_q = self.senate_contests.regular()
                 contest_counts_by_party = (
-                    contests_q.order_by()
+                    contests_q
+                    .order_by()
                     .values("candidacies__party__name")
                     .annotate(
                         contest_count=Count("candidacies__contest", distinct=True)

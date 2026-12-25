@@ -5,6 +5,7 @@ Models for storing Part 1 data from Schedule 497, the Late Independent Expenditu
 
 More about the filing: https://calaccess.californiacivicdata.org/documentation/calaccess-forms/f496/
 """
+
 from django.db import models
 from calaccess_processed_filings.models.base import FilingBaseModel
 

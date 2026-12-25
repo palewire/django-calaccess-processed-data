@@ -3,6 +3,7 @@
 """
 Find and merge OCD Person records that share a name and CandidateContest.
 """
+
 from django.db.models import Count
 from calaccess_processed_elections.merge import merge_persons
 from calaccess_processed.management.commands import CalAccessCommand
@@ -43,7 +44,8 @@ class Command(CalAccessCommand):
         Return a list of QuerySets for Candidacies with the same candidate_name.
         """
         q = (
-            candidacies_q.values("candidate_name")
+            candidacies_q
+            .values("candidate_name")
             .annotate(
                 row_count=Count("id"),
             )
@@ -65,7 +67,8 @@ class Command(CalAccessCommand):
         Return a list of QuerySets for Candidacies with the same Person name.
         """
         q = (
-            candidacies_q.values("person__name")
+            candidacies_q
+            .values("person__name")
             .annotate(
                 row_count=Count("id"),
             )
@@ -89,7 +92,8 @@ class Command(CalAccessCommand):
         # get the distinct count of person_ids for each other_name
         # linked to a person who's linked to one of the contest's candidacies
         q = (
-            candidacies_q.values("person__other_names__name")
+            candidacies_q
+            .values("person__other_names__name")
             .annotate(
                 row_count=Count("person_id", distinct=True),
             )
@@ -114,7 +118,8 @@ class Command(CalAccessCommand):
         Return a list of QuerySets for Candidacies with the same party.
         """
         q = (
-            candidacies_q.values("party")
+            candidacies_q
+            .values("party")
             .annotate(
                 row_count=Count("id"),
             )
@@ -134,7 +139,8 @@ class Command(CalAccessCommand):
         Return the count of distinct filer_ids in the Candidacy QuerySet.
         """
         return (
-            candidacies_q.filter(person__identifiers__scheme="calaccess_filer_id")
+            candidacies_q
+            .filter(person__identifiers__scheme="calaccess_filer_id")
             .distinct("person__identifiers__identifier")
             .count()
         )

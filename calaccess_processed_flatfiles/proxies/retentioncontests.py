@@ -3,6 +3,7 @@
 """
 Proxy models for generating flatfiles that combine multiple table into a simplified file.
 """
+
 from __future__ import unicode_literals
 from opencivicdata.elections.models import RetentionContest
 from calaccess_processed.proxies import OCDProxyModelMixin

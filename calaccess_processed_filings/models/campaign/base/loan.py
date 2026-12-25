@@ -3,6 +3,7 @@
 """
 Abstract base models for campaign finance-related filings and transactions.
 """
+
 from django.db import models
 from calaccess_processed_filings.models.base import FilingBaseModel
 
@@ -135,8 +136,7 @@ class CampaignLoanReceivedItemBase(CampaignLoanItemBase):
         verbose_name="lender lastname",
         max_length=200,
         blank=True,
-        help_text="Last name of the lender or business name (from LOAN_CD."
-        "LNDR_NAML)",
+        help_text="Last name of the lender or business name (from LOAN_CD.LNDR_NAML)",
     )
     lender_firstname = models.CharField(
         verbose_name="lender firstname",
@@ -218,14 +218,13 @@ class CampaignLoanReceivedItemBase(CampaignLoanItemBase):
         verbose_name="treasurer city",
         max_length=30,
         blank=True,
-        help_text="City of the lender committee's treasurer (from LOAN_CD."
-        "TRES_CITY)",
+        help_text="City of the lender committee's treasurer (from LOAN_CD.TRES_CITY)",
     )
     treasurer_state = models.CharField(
         verbose_name="treasurer state",
         max_length=2,
         blank=True,
-        help_text="State of the lender committee's treasurer (from LOAN_CD." "TRES_ST)",
+        help_text="State of the lender committee's treasurer (from LOAN_CD.TRES_ST)",
     )
     treasurer_zip = models.CharField(
         verbose_name="treasurer zip",
@@ -376,8 +375,7 @@ class CampaignLoanMadeItemBase(CampaignLoanItemBase):
         verbose_name="treasurer state",
         max_length=2,
         blank=True,
-        help_text="State of the recipient committee's treasurer (from LOAN_CD."
-        "TRES_ST)",
+        help_text="State of the recipient committee's treasurer (from LOAN_CD.TRES_ST)",
     )
     treasurer_zip = models.CharField(
         verbose_name="treasurer zip",

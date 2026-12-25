@@ -1,4 +1,5 @@
 """Basic configuration for the application."""
+
 import os
 
 from django.apps import AppConfig

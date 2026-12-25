@@ -3,6 +3,7 @@
 """
 Abstract base models for Form 497 models.
 """
+
 from .base import Form497ItemBase
 from .filing import Form497Filing, Form497FilingVersion
 from .part1 import Form497Part1ItemBase, Form497Part1Item, Form497Part1ItemVersion

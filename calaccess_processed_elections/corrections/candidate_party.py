@@ -3,6 +3,7 @@
 """
 Utilities for correcting connection between candidates and parties.
 """
+
 import os
 import csv
 from django.apps import apps

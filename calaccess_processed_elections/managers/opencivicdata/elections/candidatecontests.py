@@ -3,6 +3,7 @@
 """
 Custom managers for the OCD CandidateContest models.
 """
+
 from __future__ import unicode_literals
 from django.db.models import Q
 from django.db import models

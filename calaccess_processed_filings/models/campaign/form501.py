@@ -3,6 +3,7 @@
 """
 Models for storing campaign-related entities derived from raw CAL-ACCESS data.
 """
+
 from datetime import date
 from calaccess_processed_elections import corrections, get_expected_election_date
 
@@ -78,8 +79,7 @@ class Form501FilingBase(FilingBaseModel):
         verbose_name="candidate name moniker",
         max_length=20,
         blank=True,
-        help_text="Moniker (aka, nickname) of the candidate (from F501_502_CD"
-        ".MONIKER)",
+        help_text="Moniker (aka, nickname) of the candidate (from F501_502_CD.MONIKER)",
     )
     phone = models.CharField(
         max_length=20,

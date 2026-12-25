@@ -3,6 +3,7 @@
 """
 Base proxy model for OCD campaign_finance related managers.
 """
+
 from __future__ import unicode_literals
 
 # Database

@@ -1,4 +1,5 @@
 """Load the OCD CandidateContest and related models with scraped CAL-ACCESS data."""
+
 from calaccess_processed_elections.proxies import (
     OCDCandidateContestProxy,
     OCDCandidacyProxy,

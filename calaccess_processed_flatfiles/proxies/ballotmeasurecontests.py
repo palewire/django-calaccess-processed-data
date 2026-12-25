@@ -3,6 +3,7 @@
 """
 Proxy models for generating flatfiles that combine multiple table into a simplified file.
 """
+
 from opencivicdata.elections.models import BallotMeasureContest
 from calaccess_processed.proxies import OCDProxyModelMixin
 from calaccess_processed_flatfiles.managers import OCDFlatBallotMeasureContestManager

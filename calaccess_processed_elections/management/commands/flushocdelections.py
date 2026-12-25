@@ -3,6 +3,7 @@
 """
 Flush data from OCD models.
 """
+
 from opencivicdata.core.models import (
     Jurisdiction,
     Membership,

@@ -3,6 +3,7 @@
 """
 Load the OCD Membership model with data from the scraped Incumbent model.
 """
+
 from django.db.models import IntegerField
 from django.db.models.functions import Cast
 from opencivicdata.core.models import Membership
@@ -69,7 +70,8 @@ class Command(CalAccessCommand):
                 start_year = int(member.start_date)
 
             successor_q = (
-                Membership.objects.exclude(
+                Membership.objects
+                .exclude(
                     start_date="",
                 )
                 .annotate(

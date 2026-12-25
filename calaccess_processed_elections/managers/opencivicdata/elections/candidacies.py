@@ -3,6 +3,7 @@
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 from __future__ import unicode_literals
 from django.db.models import Q
 from postgres_copy import CopyQuerySet
@@ -71,7 +72,8 @@ class OCDCandidacyManager(BulkLoadSQLManager):
         """
         return [
             i["extras"]["form501_filing_ids"]
-            for i in self.get_queryset()
+            for i in self
+            .get_queryset()
             .filter(extras__has_key="form501_filing_ids")
             .values("extras")
         ]

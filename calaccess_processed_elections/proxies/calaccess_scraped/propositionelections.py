@@ -3,6 +3,7 @@
 """
 Proxy model for augmenting ScrapedPropositionElection model with methods useful for processing.
 """
+
 from __future__ import unicode_literals
 import re
 from django.utils import timezone

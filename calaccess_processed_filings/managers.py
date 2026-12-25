@@ -1,4 +1,5 @@
 """Custom manager for loading raw data in to "filings" models."""
+
 import itertools
 
 from django.db.models import Q

@@ -3,6 +3,7 @@
 """
 Models for storing data from Campaign Disclosure Statements (Form 460).
 """
+
 from django.db import models
 from .base import Form460FilingBase
 

@@ -3,6 +3,7 @@
 """
 Managers for generating flatfiles that combine multiple table into a simplified file.
 """
+
 from __future__ import unicode_literals
 from django.db.models import Q, F, Max
 from calaccess_processed.managers import BulkLoadSQLManager

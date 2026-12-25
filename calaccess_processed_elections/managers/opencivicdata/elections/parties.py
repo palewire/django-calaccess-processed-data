@@ -3,6 +3,7 @@
 """
 Custom manager for the OCD Organization model.
 """
+
 from __future__ import unicode_literals
 from calaccess_raw.models import FilerToFilerTypeCd
 from calaccess_processed.managers import BulkLoadSQLManager
@@ -57,7 +58,8 @@ class OCDPartyManager(BulkLoadSQLManager):
         # Try to see if the record exists in the raw data with a party code
         try:
             party_code = (
-                FilerToFilerTypeCd.objects.filter(
+                FilerToFilerTypeCd.objects
+                .filter(
                     filer_id=filer_id,
                     effect_dt__lte=election_date,
                 )
