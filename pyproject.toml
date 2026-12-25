@@ -1,7 +1,7 @@
 [build-system]
 # setuptools 77 needs Python 3.9, and uv builds the package with the Python it installs
 # into (3.8 included), so the build tool stays below 77.
-requires = ["setuptools>=64,<77", "setuptools_scm>=8"]
+requires = ["setuptools>=64,<85", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
