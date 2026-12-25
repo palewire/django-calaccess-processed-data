@@ -39,10 +39,10 @@ archive storage is switched off), so there are no `live` tests.
 
 The package depends on released versions of `django-calaccess-raw-data` and
 `django-calaccess-scraped-data`, which both require Django 4.0. That limits the
-package to Django 4.0, which works on Python 3.8 to 3.12 (Django 4.0 imports the
+package to Django 4.0, which works on Python 3.9 to 3.12 (Django 4.0 imports the
 `cgi` module that Python 3.13 removed). The development tools need Python 3.12;
-run the tests on an older Python with `make install-test UV_PYTHON=3.8` and
-`make test UV_PYTHON=3.8`.
+run the tests on an older Python with `make install-test UV_PYTHON=3.9` and
+`make test UV_PYTHON=3.9`.
 
 ## The example project
 
