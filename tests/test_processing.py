@@ -1,27 +1,27 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Unittests for management commands.
 """
+
 import os
 import shutil
-import requests_mock
 
 # Time
 import time
 from email.utils import formatdate
-from django.utils.timezone import now
+
+import requests_mock
+from calaccess_scraped.models import Candidate as ScrapedCandidate
+from calaccess_scraped.models import Proposition as ScrapedProposition
 
 # Django bits
 from django.conf import settings
 from django.core.management import call_command
-from django.test import TestCase, override_settings, TransactionTestCase
 from django.core.management.base import CommandError
 
 # Models
 from django.db import models
-from calaccess_scraped.models import Candidate as ScrapedCandidate
-from calaccess_scraped.models import Proposition as ScrapedProposition
+from django.test import TestCase, TransactionTestCase, override_settings
+from django.utils.timezone import now
 
 # from opencivicdata.core.models import Person
 from opencivicdata.elections.models import (
@@ -132,7 +132,7 @@ class ProcessedDataTest(TransactionTestCase):
         self.assertEqual(
             ScrapedCandidate.objects.count() - 1,
             Candidacy.objects.filter(
-                sources__url__contains="http://cal-access.sos.ca.gov/Campaign/Candidates/list.aspx?view=certified"  # noqa
+                sources__url__contains="http://cal-access.sos.ca.gov/Campaign/Candidates/list.aspx?view=certified"
             ).count(),
         )
         # For each CandidateContest...
@@ -140,12 +140,13 @@ class ProcessedDataTest(TransactionTestCase):
             # Confirm there isn't more than one incumbent
             self.assertTrue(
                 contest.candidacies.filter(is_incumbent=True).count() <= 1,
-                msg="Multiple incumbents in {}!".format(contest),
+                msg=f"Multiple incumbents in {contest}!",
             )
 
             # Confirm there aren't multiple Candidacies with the same person_id
             person_id_groups_q = (
-                contest.candidacies.values(
+                contest.candidacies
+                .values(
                     "person_id",
                 )
                 .annotate(
@@ -157,14 +158,13 @@ class ProcessedDataTest(TransactionTestCase):
 
             self.assertTrue(
                 person_id_groups_q.count() == 0,
-                msg="Multiple candidacies with same person_id in {}!".format(contest),
+                msg=f"Multiple candidacies with same person_id in {contest}!",
             )
 
             # Confirm there aren't multiple Candidacies with the same filer_id
             filer_id_groups_q = (
-                contest.candidacies.filter(
-                    person__identifiers__scheme="calaccess_filer_id"
-                )
+                contest.candidacies
+                .filter(person__identifiers__scheme="calaccess_filer_id")
                 .values("person__identifiers__identifier")
                 .annotate(
                     row_count=models.Count("id"),
@@ -175,13 +175,14 @@ class ProcessedDataTest(TransactionTestCase):
 
             self.assertTrue(
                 filer_id_groups_q.count() == 0,
-                msg="Multiple candidacies with same filer_id in {}!".format(contest),
+                msg=f"Multiple candidacies with same filer_id in {contest}!",
             )
 
             # Confirm there aren't multiple Candidacies with the same candidate_name
             # unless party_id is different or person's filer_id is different
             candidate_name_groups_q = (
-                contest.candidacies.values(
+                contest.candidacies
+                .values(
                     "candidate_name",
                 )
                 .annotate(
@@ -198,9 +199,8 @@ class ProcessedDataTest(TransactionTestCase):
                 )
 
                 filer_id_party_groups_q = (
-                    candidacies_q.filter(
-                        person__identifiers__scheme="calaccess_filer_id"
-                    )
+                    candidacies_q
+                    .filter(person__identifiers__scheme="calaccess_filer_id")
                     .order_by(
                         "person__identifiers__identifier",
                         "party",
@@ -229,7 +229,8 @@ class ProcessedDataTest(TransactionTestCase):
             # Confirm there aren't multiple Candidacies with the same person.name
             # unless party_id is different or person's filer_id is different
             person_name_groups_q = (
-                contest.candidacies.values(
+                contest.candidacies
+                .values(
                     "person__name",
                 )
                 .annotate(
@@ -246,9 +247,8 @@ class ProcessedDataTest(TransactionTestCase):
                 )
 
                 filer_id_party_groups_q = (
-                    candidacies_q.filter(
-                        person__identifiers__scheme="calaccess_filer_id"
-                    )
+                    candidacies_q
+                    .filter(person__identifiers__scheme="calaccess_filer_id")
                     .order_by(
                         "person__identifiers__identifier",
                         "party",

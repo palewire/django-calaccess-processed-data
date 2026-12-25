@@ -3,6 +3,7 @@
 """
 Import all of the managers from submodules and thread them together.
 """
+
 from .divisions import (
     OCDAssemblyDivisionManager,
     OCDSenateDivisionManager,

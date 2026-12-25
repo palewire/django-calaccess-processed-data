@@ -3,6 +3,7 @@
 """
 Models for storing data from Campaign Disclosure Statements (Form 461).
 """
+
 from django.db import models
 from calaccess_processed_filings.models.campaign import CampaignFinanceFilingBase
 

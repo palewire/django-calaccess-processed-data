@@ -1,4 +1,5 @@
 """Filing-related models, managers and mixins."""
+
 from time import sleep
 
 import requests
@@ -6,6 +7,9 @@ import requests
 from calaccess_processed.proxies import OCDProxyModelMixin
 from calaccess_processed.models import CalAccessBaseModel
 from calaccess_processed_filings.managers import FilingsManager
+
+# Seconds to wait for the CAL-ACCESS site before giving up on a PDF check.
+PDF_REQUEST_TIMEOUT = 30
 
 
 class FilingBaseModel(CalAccessBaseModel, OCDProxyModelMixin):
@@ -55,5 +59,5 @@ class FilingBaseModel(CalAccessBaseModel, OCDProxyModelMixin):
         Pause for half a second before making the request.
         """
         sleep(0.5)
-        r = requests.head(self.pdf_url)
+        r = requests.head(self.pdf_url, timeout=PDF_REQUEST_TIMEOUT)
         return r.status_code == 200

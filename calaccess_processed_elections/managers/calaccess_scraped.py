@@ -3,6 +3,7 @@
 """
 Custom managers for models from the calaccess_scraped app.
 """
+
 from __future__ import unicode_literals
 from calaccess_processed.managers import BulkLoadSQLManager
 

@@ -3,6 +3,7 @@
 """
 Custom fields.
 """
+
 from django.core.exceptions import FieldDoesNotExist
 
 

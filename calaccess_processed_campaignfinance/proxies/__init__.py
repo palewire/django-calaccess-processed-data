@@ -3,6 +3,7 @@
 """
 Proxy models for OCD's campaign finance models.
 """
+
 from .committees import (
     OCDCommitteeProxy,
     OCDCommitteeIdentifierProxy,

@@ -1,4 +1,5 @@
 """Load OCD elections models with data extracted and scraped from CAL-ACCESS."""
+
 import os
 
 from django.apps import apps

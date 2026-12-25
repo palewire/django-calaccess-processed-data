@@ -3,6 +3,7 @@
 """
 Proxy model for augmenting ScrapedCandidate model with methods useful for processing.
 """
+
 from __future__ import unicode_literals, absolute_import
 from django.db.models.functions import Concat
 from django.db.models import Value, CharField
@@ -258,7 +259,7 @@ class ScrapedCandidateProxy(Candidate, ScrapedNameMixin):
         if scraped_election.is_special or scraped_election.is_recall:
             previous_term_unexpired = True
             # We are not setting a contest party here for the reasons laid out in the following ticket:
-            # https://github.com/california-civic-data-coalition/django-calaccess-processed-data/issues/70#issuecomment-300836502  # NOQA
+            # https://github.com/california-civic-data-coalition/django-calaccess-processed-data/issues/70#issuecomment-300836502
             contest_party = None
             contest_name = "{} ({})".format(
                 self.office_name, scraped_election.election_type

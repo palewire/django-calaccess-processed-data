@@ -3,6 +3,7 @@
 """
 Proxy models for OCD Filing related managers.
 """
+
 from __future__ import unicode_literals
 import logging
 from psycopg2 import sql

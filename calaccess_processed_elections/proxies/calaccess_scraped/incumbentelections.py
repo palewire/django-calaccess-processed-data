@@ -3,6 +3,7 @@
 """
 Proxy model for augmenting ScrapedIncumbentElection model with methods useful for processing.
 """
+
 from __future__ import unicode_literals
 
 # Models

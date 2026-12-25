@@ -3,6 +3,7 @@
 """
 Import all of the admins from submodules and thread them together.
 """
+
 from .a import (
     Form460ScheduleASummaryBase,
     Form460ScheduleASummary,

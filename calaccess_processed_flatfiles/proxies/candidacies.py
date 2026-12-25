@@ -3,6 +3,7 @@
 """
 Proxy models for generating flatfiles that combine multiple table into a simplified file.
 """
+
 from __future__ import unicode_literals
 from calaccess_processed.proxies import OCDProxyModelMixin
 from opencivicdata.elections.models import Candidacy, CandidateContest
@@ -52,7 +53,7 @@ class OCDFlatCandidacyProxy(Candidacy, OCDProxyModelMixin):
         ),
         (
             "latest_form501_filing_id",
-            "CAL-ACCESS identifier for the candidate's " "most recent Form 501 filing.",
+            "CAL-ACCESS identifier for the candidate's most recent Form 501 filing.",
         ),
         ("form501_filing_count", "Count of Form 501s filed by the candidate."),
     )

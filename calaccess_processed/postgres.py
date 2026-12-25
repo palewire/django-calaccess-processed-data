@@ -3,6 +3,7 @@
 """
 PostgreSQL database customizations.
 """
+
 from __future__ import unicode_literals
 from django.db.models import Func, IntegerField
 from django.contrib.postgres.fields import JSONField

@@ -3,6 +3,7 @@
 """
 Managers for generating flatfiles that combine multiple table into a simplified file.
 """
+
 from __future__ import unicode_literals
 from calaccess_processed.postgres import (
     JSONArrayLength,

@@ -3,6 +3,7 @@
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 from __future__ import unicode_literals
 from django.apps import apps
 from calaccess_processed.managers import BulkLoadSQLManager
@@ -25,7 +26,8 @@ class RawFilerToFilerTypeCdManager(BulkLoadSQLManager):
         # Try a straight query for it
         try:
             ftft = (
-                self.get_queryset()
+                self
+                .get_queryset()
                 .filter(filer_id=filer_id, effect_dt__lte=election_date)
                 .latest("effect_dt")
             )

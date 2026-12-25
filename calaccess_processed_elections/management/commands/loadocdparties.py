@@ -1,4 +1,5 @@
 """Load OCD Organization model with parties extracted from raw CAL-ACCESS data."""
+
 import re
 
 from opencivicdata.core.models import Organization

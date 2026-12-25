@@ -3,6 +3,7 @@
 """
 Mixins for proxies of models from calaccess_scraped.
 """
+
 from __future__ import unicode_literals
 import re
 from datetime import date
@@ -119,7 +120,7 @@ class ScrapedNameMixin(object):
         Returns the scraped name with any corrections made.
         """
         fixes = {
-            # http://www.sos.ca.gov/elections/prior-elections/statewide-election-results/primary-election-march-7-2000/certified-list-candidates/ # noqa
+            # http://www.sos.ca.gov/elections/prior-elections/statewide-election-results/primary-election-march-7-2000/certified-list-candidates/
             "COURTRIGHT DONNA": "COURTRIGHT, DONNA"
         }
         return fixes.get(self.name, self.name)

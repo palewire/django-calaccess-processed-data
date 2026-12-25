@@ -1,4 +1,5 @@
 """Base classes for custom management commands."""
+
 from django.core.management import call_command
 
 from calaccess_processed_elections.proxies import OCDDivisionProxy
@@ -28,7 +29,6 @@ class LoadOCDElectionsBase(CalAccessCommand):
         """Load OCD Election from scraped proxy model."""
         # Loop through all elections in the proxy
         for scraped_election in proxy.objects.all():
-
             # Log each one as we go
             if self.verbosity > 1:
                 self.log(f"Loading from {scraped_election}")

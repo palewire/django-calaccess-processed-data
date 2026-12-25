@@ -1,4 +1,5 @@
 """Load the OCD Election model with data from the scraped CandidateElection model."""
+
 from calaccess_processed_elections.proxies import (
     ScrapedPropositionElectionProxy,
     ScrapedIncumbentElectionProxy,

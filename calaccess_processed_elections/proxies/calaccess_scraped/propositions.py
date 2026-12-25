@@ -3,6 +3,7 @@
 """
 Proxy model for augmenting ScrapedProposition model with methods useful for processing.
 """
+
 from __future__ import unicode_literals
 from calaccess_scraped.models import Proposition
 from .propositionelections import ScrapedPropositionElectionProxy

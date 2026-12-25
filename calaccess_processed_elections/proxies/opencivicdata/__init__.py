@@ -3,6 +3,7 @@
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 from .core import (
     OCDDivisionProxy,
     OCDMembershipProxy,
@@ -36,7 +37,6 @@ from .elections import (
 )
 
 __all__ = (
-    "RawFilerToFilerTypeCdManager",
     "OCDDivisionProxy",
     "OCDJurisdictionProxy",
     "OCDMembershipProxy",

@@ -3,6 +3,7 @@
 """
 Proxy models for OCD Committee related managers.
 """
+
 from __future__ import unicode_literals
 import logging
 from .base import CampaignFinanceManager

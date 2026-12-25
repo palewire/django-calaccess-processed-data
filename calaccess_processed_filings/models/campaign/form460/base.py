@@ -3,6 +3,7 @@
 """
 Models for storing data from Campaign Disclosure Statements (Form 460).
 """
+
 from django.db import models
 from calaccess_processed_filings.models.campaign import CampaignFinanceFilingBase
 
@@ -131,7 +132,7 @@ class Form460FilingBase(CampaignFinanceFilingBase):
     outstanding_debts = models.IntegerField(
         verbose_name="outstanding debts",
         null=True,
-        help_text="Outstanding debts on loans owed by the committee (from line " "19)",
+        help_text="Outstanding debts on loans owed by the committee (from line 19)",
     )
 
     class Meta:

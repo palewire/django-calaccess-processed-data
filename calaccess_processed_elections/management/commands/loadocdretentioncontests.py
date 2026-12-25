@@ -3,6 +3,7 @@
 """
 Load OCD RetentionContest and related models with data scraped from CAL-ACCESS.
 """
+
 import re
 from opencivicdata.core.models import Membership
 from opencivicdata.elections.models import RetentionContest

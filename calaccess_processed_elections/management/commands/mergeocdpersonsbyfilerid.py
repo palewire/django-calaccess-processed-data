@@ -3,6 +3,7 @@
 """
 Find and merge OCD Person records that share the same CAL-ACCESS filer_id.
 """
+
 from django.db.models import Count
 from calaccess_processed_elections.merge import merge_persons
 from opencivicdata.core.models import Person, PersonIdentifier
@@ -24,7 +25,8 @@ class Command(CalAccessCommand):
 
         # Loop over all CAL-ACCESS filer_ids linked to multiple Persons
         shared_filer_ids_q = (
-            PersonIdentifier.objects.values(
+            PersonIdentifier.objects
+            .values(
                 "identifier",
             )
             .annotate(
@@ -40,7 +42,6 @@ class Command(CalAccessCommand):
         if shared_filer_ids_q.count() == 0:
             self.log("No persons to merge by CAL-ACCESS filer_id")
         else:
-
             self.header(
                 "Merging %s Person sets with shared CAL-ACCESS filer_id"
                 % shared_filer_ids_q.count()

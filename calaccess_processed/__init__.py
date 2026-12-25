@@ -3,6 +3,7 @@
 """
 General utilities for the application.
 """
+
 from __future__ import unicode_literals
 
 default_app_config = "calaccess_processed.apps.CalAccessProcessedConfig"

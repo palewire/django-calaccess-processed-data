@@ -3,6 +3,7 @@
 """
 General utilities for the application.
 """
+
 import logging
 from datetime import date
 
@@ -22,7 +23,7 @@ def get_expected_election_date(year, election_type):
     Return a date object.
     """
     # Rules defined here:
-    # https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=ELEC&division=1.&title=&part=&chapter=1.&article= # noqa
+    # https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=ELEC&division=1.&title=&part=&chapter=1.&article=
     logger.debug("Getting expected election date for {} {}".format(year, election_type))
     if year % 2 != 0:
         raise ValueError("Regular elections occur in even years.")

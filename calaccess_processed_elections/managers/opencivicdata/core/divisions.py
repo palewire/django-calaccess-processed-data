@@ -3,6 +3,7 @@
 """
 Custom managers for the Division model.
 """
+
 from __future__ import unicode_literals
 from calaccess_processed.managers import BulkLoadSQLManager
 

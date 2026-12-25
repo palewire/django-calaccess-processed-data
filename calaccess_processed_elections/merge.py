@@ -3,6 +3,7 @@
 """
 Proxy models for augmenting our source data tables with methods useful for processing.
 """
+
 import datetime
 from django.db import transaction
 from django.db.models import Count
@@ -49,7 +50,8 @@ def dedupe_person_ids(person):
     filer_ids = person.identifiers.filter(scheme="calaccess_filer_id")
 
     dupe_filer_ids = (
-        filer_ids.values("identifier")
+        filer_ids
+        .values("identifier")
         .annotate(
             row_count=Count("id"),
         )
@@ -75,7 +77,8 @@ def dedupe_person_candidacies(person):
     """
     # first, make groups by contests with more than one candidacy
     contest_group_q = (
-        person.candidacies.values("contest")
+        person.candidacies
+        .values("contest")
         .annotate(row_count=Count("id"))
         .filter(row_count__gt=1)
     )
@@ -182,16 +185,18 @@ def compute_diff(obj1, obj2):
             elif piece_two:
                 diff = "two"
                 new = piece_two
-            comparison.append(
-                {
-                    "field": field.name,
-                    "new": new,
-                    "one": getattr(obj1, field.name),
-                    "two": getattr(obj2, field.name),
-                    "diff": diff,
-                    "list": False,
-                }
-            )
+            else:
+                # Different but both empty, such as "" and None: keep the first.
+                diff = "none"
+                new = piece_one
+            comparison.append({
+                "field": field.name,
+                "new": new,
+                "one": getattr(obj1, field.name),
+                "two": getattr(obj2, field.name),
+                "diff": diff,
+                "list": False,
+            })
         else:
             related_name = field.get_accessor_name()
             piece_one = list(getattr(obj1, related_name).all())
@@ -211,37 +216,32 @@ def compute_diff(obj1, obj2):
             if field.name == "memberships":
                 new = _dedupe_memberships(new)
 
-            comparison.append(
-                {
-                    "field": related_name,
-                    "new": new,
-                    "one": piece_one,
-                    "two": piece_two,
-                    "diff": diff,
-                    "list": True,
-                }
-            )
+            comparison.append({
+                "field": related_name,
+                "new": new,
+                "one": piece_one,
+                "two": piece_two,
+                "diff": diff,
+                "list": True,
+            })
 
-    comparison.append(
-        {
-            "field": "created_at",
-            "new": min(obj1.created_at, obj2.created_at),
-            "one": obj1.created_at,
-            "two": obj2.created_at,
-            "diff": "one" if obj1.created_at < obj2.created_at else "two",
-            "list": False,
-        }
-    )
-    comparison.append(
-        {
-            "field": "updated_at",
-            "new": datetime.datetime.utcnow(),
-            "one": obj1.updated_at,
-            "two": obj2.updated_at,
-            "diff": "new",
-            "list": False,
-        }
-    )
+    comparison.append({
+        "field": "created_at",
+        "new": min(obj1.created_at, obj2.created_at),
+        "one": obj1.created_at,
+        "two": obj2.created_at,
+        "diff": "one" if obj1.created_at < obj2.created_at else "two",
+        "list": False,
+    })
+    comparison.append({
+        "field": "updated_at",
+        # Same naive UTC time that datetime.utcnow() returned, which is deprecated
+        "new": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None),
+        "one": obj1.updated_at,
+        "two": obj2.updated_at,
+        "diff": "new",
+        "list": False,
+    })
     # locked fields are any fields that change that aren't M2M relations
     # (ending in _set)
     new_locked_fields = (
@@ -254,16 +254,14 @@ def compute_diff(obj1, obj2):
         ]
     )
     new_locked_fields = set(new_locked_fields) - {"updated_at", "created_at"}
-    comparison.append(
-        {
-            "field": "locked_fields",
-            "new": list(new_locked_fields),
-            "one": obj1.locked_fields,
-            "two": obj2.updated_at,
-            "diff": "new",
-            "list": False,
-        }
-    )
+    comparison.append({
+        "field": "locked_fields",
+        "new": list(new_locked_fields),
+        "one": obj1.locked_fields,
+        "two": obj2.locked_fields,
+        "diff": "new",
+        "list": False,
+    })
 
     return comparison
 

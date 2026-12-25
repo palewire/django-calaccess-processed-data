@@ -3,6 +3,7 @@
 """
 Models for storing data from Campaign Disclosure Statements (Form 460).
 """
+
 from django.db import models
 from calaccess_processed_filings.models.campaign import CampaignExpenditureSubItemBase
 
@@ -26,8 +27,7 @@ class Form460ScheduleGItemBase(CampaignExpenditureSubItemBase):
         verbose_name="agent lastname",
         max_length=200,
         blank=True,
-        help_text="Last name of the agent or business name (from "
-        "EXPN_CD.AGENT_NAML)",
+        help_text="Last name of the agent or business name (from EXPN_CD.AGENT_NAML)",
     )
     agent_firstname = models.CharField(
         verbose_name="agent firstname",
