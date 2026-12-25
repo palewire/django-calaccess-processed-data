@@ -185,6 +185,10 @@ def compute_diff(obj1, obj2):
             elif piece_two:
                 diff = "two"
                 new = piece_two
+            else:
+                # Different but both empty, such as "" and None: keep the first.
+                diff = "none"
+                new = piece_one
             comparison.append({
                 "field": field.name,
                 "new": new,
