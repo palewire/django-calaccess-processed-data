@@ -235,7 +235,8 @@ def compute_diff(obj1, obj2):
     })
     comparison.append({
         "field": "updated_at",
-        "new": datetime.datetime.utcnow(),
+        # Same naive UTC time that datetime.utcnow() returned, which is deprecated
+        "new": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None),
         "one": obj1.updated_at,
         "two": obj2.updated_at,
         "diff": "new",

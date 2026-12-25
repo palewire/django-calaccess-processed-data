@@ -1,4 +1,5 @@
 import datetime as dt
+import warnings
 from types import SimpleNamespace
 
 from calaccess_processed_elections.merge import compute_diff
@@ -47,3 +48,14 @@ def test_empty_values_do_not_borrow_the_previous_field():
     assert rows["name"]["new"] == "Ada"
     assert rows["note"]["new"] == ""
     assert rows["note"]["diff"] == "none"
+
+
+def test_updated_at_is_a_naive_utc_time_without_deprecation_warning():
+    """The new updated_at is still a naive UTC time, and utcnow() is not used."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        rows = by_field(compute_diff(FakeRecord(name="a"), FakeRecord(name="b")))
+    stamp = rows["updated_at"]["new"]
+    assert stamp.tzinfo is None
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    assert abs((now - stamp).total_seconds()) < 60
